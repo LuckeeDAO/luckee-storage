@@ -1,0 +1,12 @@
+[package]
+name = "storage-interface"
+version = "0.1.0"
+edition = "2021"
+authors = ["Luckee DAO Team"]
+description = "Storage 标准接口定义"
+license = "MIT"
+
+[dependencies]
+cosmwasm-schema = { workspace = true }
+cosmwasm-std = { workspace = true }
+serde = { workspace = true }

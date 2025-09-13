@@ -1,0 +1,64 @@
+[workspace]
+members = [
+    "contracts/storage-core",
+    "contracts/ipfs-manager",
+    "contracts/backup-system",
+    "contracts/metadata-manager",
+    "interfaces/storage-interface",
+    "tests/unit-tests",
+    "tests/integration-tests",
+    "tests/storage-tests"
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Luckee DAO Team"]
+description = "Luckee DAO Storage - 存储系统"
+license = "MIT"
+repository = "https://github.com/luckee-dao/luckee-storage"
+
+[workspace.dependencies]
+# CosmWasm 核心依赖
+cosmwasm-std = "1.4"
+cosmwasm-storage = "1.4"
+cosmwasm-schema = "1.4"
+cw-storage-plus = "1.2"
+cw2 = "1.1"
+
+# 序列化依赖
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# 错误处理
+thiserror = "1.0"
+anyhow = "1.0"
+
+# 密码学依赖
+sha2 = "0.10"
+multihash = "0.18"
+
+# HTTP客户端
+reqwest = { version = "0.11", features = ["json"] }
+
+# 测试依赖
+cw-multi-test = "1.1"
+cosmwasm-std-testing = "1.4"
+
+# 开发依赖
+criterion = "0.5"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+opt-level = 0
+debug = true
+
+[profile.test]
+opt-level = 1
+debug = true
